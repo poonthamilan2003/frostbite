@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrostBite — Taste the Chill, Feel the Joy!</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── LOADER ── -->
+<div id="loader">
+  <div class="loader-scoop">
+    <div class="loader-melt"></div>
+  </div>
+  <div class="loader-text">Loading sweet moments…</div>
+</div>
+
+<!-- ── MOBILE NAV ── -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-menu" onclick="closeMobileNav()">✕</button>
+  <a href="#featured" onclick="closeMobileNav()">Flavors</a>
+  <a href="#menu"     onclick="closeMobileNav()">Menu</a>
+  <a href="#about"    onclick="closeMobileNav()">About</a>
+  <a href="#offers"   onclick="closeMobileNav()">Offers</a>
+  <a href="#reviews"  onclick="closeMobileNav()">Reviews</a>
+  <a href="#contact"  onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- ── NAV ── -->
+<nav id="mainNav">
+  <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">Frost<span>Bite</span> 🍦</div>
+  <ul class="nav-links">
+    <li><a href="#featured">Flavors</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openOrderModal()">🛒 Order Now</button>
+  <button class="hamburger" onclick="document.getElementById('mobileNav').classList.add('open')" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg-blob blob1"></div>
+  <div class="hero-bg-blob blob2"></div>
+  <div class="hero-bg-blob blob3"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✨ Artisan Ice Cream Since 2025</div>
+    <h1>Taste the Chill,<br><em>Feel the Joy!</em></h1>
+    <p>Handcrafted scoops of happiness, made with love and the finest ingredients — because every moment deserves to be sweet.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openOrderModal()">🍦 Order Now</button>
+      <a href="#featured" class="btn-secondary">Explore Flavors →</a>
+    </div>
+    <div class="hero-scoops">
+      <div class="scoop-card"><span class="scoop-emoji">🍫</span><span class="scoop-name">Chocolate</span></div>
+      <div class="scoop-card"><span class="scoop-emoji">🍓</span><span class="scoop-name">Strawberry</span></div>
+      <div class="scoop-card"><span class="scoop-emoji">🥭</span><span class="scoop-name">Mango</span></div>
+      <div class="scoop-card"><span class="scoop-emoji">🫐</span><span class="scoop-name">Blueberry</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURED ── -->
+<section class="featured" id="featured">
+  <div class="section-header center">
+    <div class="section-tag">🌟 Fan Favorites</div>
+    <h2 class="section-title">Featured Ice Creams</h2>
+    <p class="section-sub">Our most-loved flavors, crafted daily with fresh ingredients and a whole lot of love.</p>
+  </div>
+  <!-- Rendered by JS -->
+  <div class="flavors-grid" id="flavorsGrid"></div>
+</section>
+
+<!-- ── MENU ── -->
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <div class="section-tag">📋 Full Menu</div>
+    <h2 class="section-title">Something for Everyone</h2>
+    <p class="section-sub">From single scoops to lavish sundaes — explore our complete handcrafted menu.</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active"  onclick="switchTab(this,'scoops')">🍦 Scoops</button>
+    <button class="menu-tab"         onclick="switchTab(this,'cones')">🍧 Cones</button>
+    <button class="menu-tab"         onclick="switchTab(this,'sundaes')">🍨 Sundaes</button>
+    <button class="menu-tab"         onclick="switchTab(this,'shakes')">🥤 Milkshakes</button>
+  </div>
+  <!-- Panels rendered by JS -->
+  <div id="scoops"  class="menu-panel active"></div>
+  <div id="cones"   class="menu-panel"></div>
+  <div id="sundaes" class="menu-panel"></div>
+  <div id="shakes"  class="menu-panel"></div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <span class="about-big-emoji">🏆</span>
+      <div class="about-stats">
+        <div class="stat-box"><span class="stat-num">50+</span><span class="stat-label">Flavors</span></div>
+        <div class="stat-box"><span class="stat-num">14</span><span class="stat-label">Years of Joy</span></div>
+        <div class="stat-box"><span class="stat-num">10K+</span><span class="stat-label">Happy Fans</span></div>
+        <div class="stat-box"><span class="stat-num">4.9★</span><span class="stat-label">Avg Rating</span></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">🍦 Our Story</div>
+      <h2 class="section-title">Born from Love,<br>Made with Joy</h2>
+      <p>Back in 2024, our founder Shakthi started FrostBite from her grandmother's kitchen in Rajapalayam — a tiny freezer, a dream, and a secret custard recipe passed down three generations.</p>
+      <p>Today, we're still obsessed with the same thing: making ice cream so good, it stops time. Every scoop is churned fresh, every cone is baked daily, and every smile on your face is our favourite ingredient.</p>
+      <p>We source our mangoes from local Tamil Nadu farms, our chocolate from Belgium, and our vanilla from Madagascar. Because you deserve the best — always.</p>
+      <div class="about-values">
+        <div class="value-row"><div class="value-dot"></div>All-natural ingredients, no artificial colors</div>
+        <div class="value-row"><div class="value-dot"></div>Freshly churned daily in small batches</div>
+        <div class="value-row"><div class="value-dot"></div>Vegetarian-friendly, vegan options available</div>
+        <div class="value-row"><div class="value-dot"></div>Supporting local Tamil Nadu farmers since day one</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OFFERS ── -->
+<section class="offers" id="offers">
+  <div class="section-header center">
+    <div class="section-tag">🎉 Special Deals</div>
+    <h2 class="section-title">Sweet Offers Just for You</h2>
+    <p class="section-sub">Limited-time combos and seasonal deals — grab them before they melt away!</p>
+  </div>
+  <div class="offers-grid">
+    <div class="offer-card">
+      <span class="offer-badge badge-deal">🔥 Hot Deal</span>
+      <span class="offer-emoji">🍦🍦</span>
+      <div class="offer-title">Buy 1 Get 1 Free</div>
+      <div class="offer-desc">Get any two scoops for the price of one every Tuesday and Thursday. Double the joy, same price!</div>
+      <div class="offer-price"><span class="offer-new-price">₹100</span><span class="offer-old-price">₹200</span></div>
+      <button class="offer-cta">Grab This Deal →</button>
+    </div>
+    <div class="offer-card">
+      <span class="offer-badge badge-limited">⏰ Limited Offer</span>
+      <span class="offer-emoji">🎂</span>
+      <div class="offer-title">Birthday Bonanza</div>
+      <div class="offer-desc">On your birthday, enjoy a complimentary scoop with any order! Just show your ID and celebrate.</div>
+      <div class="offer-price"><span class="offer-new-price">FREE</span><span class="offer-old-price">₹100</span></div>
+      <button class="offer-cta">Claim Your Scoop →</button>
+    </div>
+    <div class="offer-card">
+      <span class="offer-badge badge-new2">✨ New Combo</span>
+      <span class="offer-emoji">🥤🍨</span>
+      <div class="offer-title">Shake + Sundae Combo</div>
+      <div class="offer-desc">Pick any milkshake and sundae from our menu and save ₹80. The ultimate dessert double-down.</div>
+      <div class="offer-price"><span class="offer-new-price">₹350</span><span class="offer-old-price">₹430</span></div>
+      <button class="offer-cta">Order Combo →</button>
+    </div>
+    <div class="offer-card">
+      <span class="offer-badge badge-deal">🌞 Summer Special</span>
+      <span class="offer-emoji">🏖️</span>
+      <div class="offer-title">Summer Party Pack</div>
+      <div class="offer-desc">12 scoops in 4 flavors with party cups and spoons. Perfect for gatherings, events, and celebrations!</div>
+      <div class="offer-price"><span class="offer-new-price">₹999</span><span class="offer-old-price">₹1440</span></div>
+      <button class="offer-cta">Book Party Pack →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section class="reviews" id="reviews">
+  <div class="section-header center">
+    <div class="section-tag">💬 Reviews</div>
+    <h2 class="section-title">What Our Fans Say</h2>
+    <p class="section-sub">Over 10,000 happy customers — here's what they think of FrostBite!</p>
+  </div>
+  <div class="reviews-track-wrap">
+    <div class="reviews-track">
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The Alphonso Mango scoop took me straight back to childhood summers. Absolutely divine — nothing beats this in Rajapalayam!"</p><div class="review-author"><div class="review-avatar av1">A</div><div><div class="review-name">Ananya S.</div><div class="review-role">Loyal Customer</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"FrostBite's Belgian Chocolate is life-changing. I've tried dessert shops across Chennai and this tops them all easily."</p><div class="review-author"><div class="review-avatar av2">R</div><div><div class="review-name">Rajan K.</div><div class="review-role">Food Blogger</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"We order the party pack for every family event. The kids go absolutely crazy for the Rainbow Trio. Can't recommend enough!"</p><div class="review-author"><div class="review-avatar av3">P</div><div><div class="review-name">Preethi M.</div><div class="review-role">Regular Customer</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The Mint Choco Chip is perfectly balanced — not too sweet, incredibly fresh. The waffle cone is divine, freshly baked every time."</p><div class="review-author"><div class="review-avatar av4">S</div><div><div class="review-name">Suresh T.</div><div class="review-role">Ice Cream Enthusiast</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Had the Brownie Bliss sundae on a date night — we were speechless. The brownie was warm, the ice cream cold, perfect harmony."</p><div class="review-author"><div class="review-avatar av5">D</div><div><div class="review-name">Deepa V.</div><div class="review-role">First-time Visitor</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Their birthday scoop deal is the sweetest thing — literally! Staff was so friendly and the store is absolutely gorgeous inside."</p><div class="review-author"><div class="review-avatar av6">M</div><div><div class="review-name">Meera L.</div><div class="review-role">Birthday Girl 🎂</div></div></div></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The Alphonso Mango scoop took me straight back to childhood summers. Absolutely divine — nothing beats this in Rajapalaym!"</p><div class="review-author"><div class="review-avatar av1">A</div><div><div class="review-name">Ananya S.</div><div class="review-role">Loyal Customer</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"FrostBite's Belgian Chocolate is life-changing. I've tried dessert shops across Chennai and this tops them all easily."</p><div class="review-author"><div class="review-avatar av2">R</div><div><div class="review-name">Rajan K.</div><div class="review-role">Food Blogger</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"We order the party pack for every family event. The kids go absolutely crazy for the Rainbow Trio. Can't recommend enough!"</p><div class="review-author"><div class="review-avatar av3">P</div><div><div class="review-name">Preethi M.</div><div class="review-role">Regular Customer</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The Mint Choco Chip is perfectly balanced — not too sweet, incredibly fresh. The waffle cone is divine, freshly baked every time."</p><div class="review-author"><div class="review-avatar av4">S</div><div><div class="review-name">Suresh T.</div><div class="review-role">Ice Cream Enthusiast</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Had the Brownie Bliss sundae on a date night — we were speechless. The brownie was warm, the ice cream cold, perfect harmony."</p><div class="review-author"><div class="review-avatar av5">D</div><div><div class="review-name">Deepa V.</div><div class="review-role">First-time Visitor</div></div></div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Their birthday scoop deal is the sweetest thing — literally! Staff was so friendly and the store is absolutely gorgeous inside."</p><div class="review-author"><div class="review-avatar av6">M</div><div><div class="review-name">Meera L.</div><div class="review-role">Birthday Girl 🎂</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <div class="section-tag">📍 Find Us</div>
+    <h2 class="section-title">Come Say Hello!</h2>
+    <p class="section-sub">We'd love to see you walk through our doors. Or ring us up — we do catering too!</p>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail">
+          <h4>Visit Us</h4>
+          <p>5, Thenkasi Road<br>Rajapalaym, Tamil Nadu — 626 117</p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail">
+          <h4>Call Us</h4>
+          <a href="tel:+919876543210">+91 90257 38071</a>
+          <p style="margin-top:4px">Open Daily: 11:00 AM – 11:00 PM</p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail">
+          <h4>Email Us</h4>
+          <a href="mailto:hello@frostbite.in">hello@frostbite.in</a>
+          <p style="margin-top:4px">We reply within 24 hours</p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🌐</div>
+        <div class="contact-detail">
+          <h4>Follow Our Sweetness</h4>
+          <div class="social-row">
+            <a class="social-btn" href="#">Instagram</a>
+            <a class="social-btn" href="#">Facebook</a>
+            <a class="social-btn" href="#">Twitter</a>
+            <a class="social-btn" href="#">YouTube</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-box">
+      <div class="map-placeholder">
+        <div class="map-grid"></div>
+        <div class="map-pin">📍</div>
+        <div class="map-label">
+          <strong>FrostBite Ice Cream</strong>
+          <span>5, Thenkasi Road, Rajapalayam</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">Frost<span style="color:var(--blue-light)">Bite</span> 🍦</span>
+      <p>Handcrafted ice cream made with love and the finest ingredients since 2025. Spreading joy one scoop at a time across Rajapalayam.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#featured">Flavors</a></li>
+        <li><a href="#menu">Full Menu</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#about">Our Story</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="#">Thenkasi Road, Rajapalayam</a></li>
+        <li><a href="#">Mon–Sun: 11 AM–11 PM</a></li>
+        <li><a href="tel:+919876543210">+91 90257 38071</a></li>
+        <li><a href="mailto:hello@frostbite.in">hello@frostbite.in</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Twitter/X</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 FrostBite Ice Cream. All rights reserved. Made with ❤️ in Rajapalayam.</p>
+    <div class="footer-social">
+      <a class="fsoc" href="#">📷</a>
+      <a class="fsoc" href="#">📘</a>
+      <a class="fsoc" href="#">🐦</a>
+      <a class="fsoc" href="#">▶️</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── FLOATING ORDER BUTTON ── -->
+<button class="float-order" onclick="openOrderModal()">🍦 Order Now</button>
+
+<!-- ── TOAST ── -->
+<div id="toast"></div>
+
+<!-- ── ORDER MODAL ── -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2>🍦 Your Order</h2>
+        <p>Add items from the menu and place your order</p>
+      </div>
+      <button class="modal-close" onclick="closeOrderModal()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Cart items -->
+      <div id="cartEmpty" class="cart-empty">
+        <span>🛒</span>
+        <p>Your cart is empty!<br>Add some delicious ice creams below.</p>
+        <button class="btn-primary" style="margin-top:1rem" onclick="closeOrderModal();document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Browse Menu →</button>
+      </div>
+      <div id="cartList" class="cart-list" style="display:none"></div>
+
+      <!-- Order form & summary -->
+      <div id="orderFormWrap" style="display:none">
+        <div class="order-summary">
+          <div class="summary-row"><span>Items (<span id="sumItemCount">0</span>)</span><span id="sumSubtotal">₹0</span></div>
+          <div class="summary-row"><span>Delivery</span><span id="sumDelivery">₹40</span></div>
+          <div class="summary-row"><span>Discount (orders ≥ ₹500)</span><span id="sumDiscount">₹0</span></div>
+          <div class="summary-row total"><span>Total</span><span id="sumTotal">₹0</span></div>
+        </div>
+
+        <div class="order-form-section">
+          <h3>📋 Delivery Details</h3>
+          <form onsubmit="placeOrder(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label>Phone *</label>
+                <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+              </div>
+            </div>
+            <div class="form-row full">
+              <div class="form-group">
+                <label>Delivery Address *</label>
+                <input type="text" placeholder="Street, Area, City" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Order Type</label>
+                <select>
+                  <option>🚚 Delivery</option>
+                  <option>🏪 Pickup from Store</option>
+                  <option>🍽️ Dine In</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Payment</label>
+                <select>
+                  <option>💳 Card / UPI</option>
+                  <option>💵 Cash on Delivery</option>
+                  <option>📱 PhonePe / GPay</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row full">
+              <div class="form-group">
+                <label>Special Instructions</label>
+                <textarea placeholder="Extra toppings, allergies, special requests…"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="place-order-btn" id="placeOrderBtn">🍦 Place Order →</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Success State -->
+      <div class="order-success" id="orderSuccess">
+        <div class="success-icon">🎉</div>
+        <h3>Order Placed!</h3>
+        <p>Your sweet order is confirmed and will be delivered fresh to your door. Thank you for choosing FrostBite! 🍦</p>
+        <div class="order-id" id="orderIdDisplay">Order #FB000000</div>
+        <p style="margin-top:0.8rem;font-size:0.85rem;color:var(--text-light)">Estimated delivery: 30–45 minutes</p>
+        <button class="btn-primary" style="margin-top:1.5rem;width:100%" onclick="closeOrderModal()">Continue Browsing 🍦</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="main.js" defer></script>
+</body>
+</html>
